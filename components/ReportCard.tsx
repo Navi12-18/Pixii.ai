@@ -1,6 +1,7 @@
 "use client";
 
 import { AIResult } from "@/lib/score";
+import { stripMarkdownForDisplay } from "@/lib/stripMarkdownForDisplay";
 
 interface Props {
   aiName: string;
@@ -67,7 +68,7 @@ export default function ReportCard({ aiName, aiColor, result }: Props) {
           Full AI Response
         </p>
         <div className="bg-gray-50 rounded-xl p-3 max-h-64 overflow-y-auto text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">
-          {result.response}
+          {stripMarkdownForDisplay(result.response)}
         </div>
       </div>
     </div>
